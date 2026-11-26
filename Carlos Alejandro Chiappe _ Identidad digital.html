@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carlos Alejandro Chiappe | Logística, sistemas y operaciones</title>
+<meta name="description" content="Licenciado en Logística y Analista de Sistemas con más de 22 años conectando la operación con la tecnología.">
+<style>
+/* ===== COLORES: para cambiar la identidad visual, modificá solo estas variables ===== */
+:root{
+  --bg:#F3F6F6; --surface:#FFFFFF; --ink:#14232B; --muted:#4A5C66; --line:#D5DEE0;
+  --accent:#1F7A6B; --accent-ink:#FFFFFF; --signal:#E8A400;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1A1F;--surface:#16252C;--ink:#E8F0F1;--muted:#9FB3BA;--line:#2B3F47;--accent:#4FC3AE;--accent-ink:#0F1A1F;--signal:#F2B705;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#0F1A1F;--surface:#16252C;--ink:#E8F0F1;--muted:#9FB3BA;--line:#2B3F47;--accent:#4FC3AE;--accent-ink:#0F1A1F;--signal:#F2B705;color-scheme:dark}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--signal);outline-offset:3px;border-radius:4px}
+.wrap{max-width:960px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h2{font-size:clamp(1.6rem,3.4vw,2.1rem);margin-bottom:22px}
+p{margin:0 0 14px;max-width:68ch}
+
+/* Navegación */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 20px;flex-wrap:wrap;align-items:center;padding-top:12px;padding-bottom:12px;font-size:.95rem}
+nav strong{font-family:var(--serif);font-size:1.05rem;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none}
+nav a:hover{color:var(--accent);text-decoration:underline}
+
+/* Presentación */
+.hero{padding:72px 0 56px}
+.hero h1{font-size:clamp(2.4rem,7.4vw,4.6rem);letter-spacing:-.02em;max-width:14ch}
+.hero .frase{font-family:var(--serif);font-size:clamp(1.2rem,2.6vw,1.6rem);color:var(--muted);margin:20px 0 28px;max-width:34ch}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.main{background:var(--accent);color:var(--accent-ink)}
+.btn.alt{color:var(--accent);background:transparent}
+.btn:hover{filter:brightness(1.08)}
+
+/* Trayectoria como seguimiento de envío */
+.track{list-style:none;margin:56px 0 0;padding:0;display:flex;position:relative}
+.track::before{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--line)}
+.track::after{content:"";position:absolute;left:0;right:0;top:9px;height:3px;background:var(--accent);transform-origin:left;animation:draw 1.4s ease-out both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.track li{flex:1;position:relative;padding-top:30px;font-size:.92rem;color:var(--muted);z-index:1}
+.track li::before{content:"";position:absolute;top:0;left:0;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--accent)}
+.track li:last-child::before{background:var(--signal);border-color:var(--signal)}
+.track b{display:block;color:var(--ink);font-size:1rem}
+
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sobre{display:grid;gap:36px;grid-template-columns:1.6fr 1fr;align-items:start}
+.datos{margin:0;padding:22px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.datos div+div{margin-top:14px}
+.datos dt{font-family:var(--serif);font-size:2rem;line-height:1}
+.datos dd{margin:2px 0 0;color:var(--muted);font-size:.95rem}
+
+.skills{display:grid;gap:0}
+.skills div{display:grid;grid-template-columns:200px 1fr;gap:6px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.skills div:first-child{border-top:1px solid var(--line)}
+.skills dt{font-weight:700}
+.skills dd{margin:0;color:var(--muted)}
+
+.job h3{font-size:1.4rem}
+.job .meta{color:var(--muted);margin:4px 0 16px}
+ul.lista{margin:0;padding-left:20px}
+ul.lista li{margin-bottom:9px;max-width:72ch}
+
+.proy{display:grid;gap:26px;grid-template-columns:repeat(2,1fr)}
+.proy h3{font-size:1.15rem;margin-bottom:6px;padding-top:14px;border-top:3px solid var(--accent)}
+.proy p{color:var(--muted);margin:0}
+
+.dos{display:grid;gap:36px;grid-template-columns:1fr 1fr}
+.dos h3{font-size:1.2rem;margin-bottom:12px}
+.pendiente{color:var(--muted);font-style:italic;border-left:3px solid var(--signal);padding:4px 0 4px 14px;margin-top:16px}
+
+.contacto .lista-c{list-style:none;margin:0 0 20px;padding:0}
+.contacto .lista-c li{padding:10px 0;border-bottom:1px solid var(--line)}
+.contacto .lista-c span{display:inline-block;min-width:96px;color:var(--muted)}
+footer{padding:28px 0 40px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:720px){
+  .sobre,.dos,.proy{grid-template-columns:1fr}
+  .skills div{grid-template-columns:1fr}
+  .hero{padding:48px 0 40px}
+  .track{flex-direction:column;gap:22px;margin-top:40px}
+  .track::before,.track::after{left:10px;right:auto;top:0;bottom:0;width:3px;height:auto}
+  .track::after{transform-origin:top;animation-name:drawv}
+  @keyframes drawv{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+  .track li{padding:0 0 0 36px}
+  .track li::before{top:2px}
+}
+@media (prefers-reduced-motion:reduce){.track::after{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <strong>Carlos Chiappe</strong>
+    <a href="#sobre-mi">Sobre mí</a>
+    <a href="#conocimientos">Conocimientos</a>
+    <a href="#experiencia">Experiencia</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#formacion">Formación</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<main>
+<!-- PRESENTACIÓN: para cambiar el nombre o la frase, editá este bloque -->
+<header class="hero">
+  <div class="wrap">
+    <h1>Carlos Alejandro Chiappe</h1>
+    <p class="frase">Conecto la operación logística con la tecnología para que los procesos funcionen mejor.</p>
+    <div class="btns">
+      <a class="btn main" href="#contacto">Contactame</a>
+      <a class="btn alt" href="https://www.linkedin.com/in/carlos-alejandro-chiappe-19b8082b6" target="_blank" rel="noopener">Ver mi LinkedIn</a>
+    </div>
+    <ol class="track" aria-label="Mi trayectoria">
+      <li><b>1994–1999</b>Analista de Sistemas Contable</li>
+      <li><b>2004–2026</b>Calico S.A., logística integral</li>
+      <li><b>2020–2025</b>Tecnicatura y Licenciatura en Logística</li>
+      <li><b>2026</b>Power BI, análisis funcional e IA</li>
+    </ol>
+  </div>
+</header>
+
+<section id="sobre-mi">
+  <div class="wrap sobre">
+    <div>
+      <h2>Sobre mí</h2>
+      <p>Soy Licenciado en Logística y Analista de Sistemas, con más de 22 años de experiencia en tecnología y operaciones logísticas. Trabajé en una empresa de logística integral con 20 sucursales en Argentina y operaciones en Uruguay, Perú y Chile.</p>
+      <p>Me dedico a traducir las necesidades de la operación en soluciones concretas: relevo requerimientos, coordino a usuarios, equipos técnicos y proveedores, y acompaño cada proyecto hasta la puesta en producción y después de ella.</p>
+      <p>Hoy sigo formándome en análisis de datos, gestión de proyectos e inteligencia artificial.</p>
+    </div>
+    <dl class="datos">
+      <div><dt>22+</dt><dd>años de experiencia</dd></div>
+      <div><dt>20</dt><dd>sucursales en Argentina</dd></div>
+      <div><dt>4</dt><dd>países: Argentina, Uruguay, Perú y Chile</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="conocimientos">
+  <div class="wrap">
+    <h2>Conocimientos y habilidades</h2>
+    <dl class="skills">
+      <div><dt>Logística y Supply Chain</dt><dd>Gestión de operaciones multi-sucursal, distribución y última milla, tracking y trazabilidad, SLA e indicadores de gestión.</dd></div>
+      <div><dt>Sistemas logísticos</dt><dd>Implementación de TMS, WMS, ERP contable y sistemas de facturación.</dd></div>
+      <div><dt>Integraciones</dt><dd>EDI, APIs y Web Services entre plataformas logísticas y comerciales.</dd></div>
+      <div><dt>Datos y reportes</dt><dd>SQL Server, Oracle, scripts SQL, Power BI, Excel y dashboards de gestión.</dd></div>
+      <div><dt>Gestión de proyectos</dt><dd>Relevamiento, análisis funcional, pruebas y UAT, gestión de incidencias, Kanban y Jira.</dd></div>
+      <div><dt>Infraestructura</dt><dd>Windows Server, Active Directory, redes y firewalls.</dd></div>
+      <div><dt>Idiomas</dt><dd>Español nativo. Inglés intermedio técnico (lectura y traducción). Portugués intermedio.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap job">
+    <h2>Experiencia</h2>
+    <h3>Calico S.A., Logística Integral</h3>
+    <p class="meta">Abril 2004 – Julio 2026 · Líder de Proyectos de Integraciones y Operaciones Logísticas, Analista Funcional y Responsable de Área Técnica y Comunicaciones IT</p>
+    <ul class="lista">
+      <li>Lideré proyectos de implementación e integración de TMS, WMS, ERP contable y sistemas de facturación.</li>
+      <li>Gestioné el soporte técnico y la resolución de incidentes de 20 sucursales en Argentina y de las operaciones en Uruguay, Perú y Chile.</li>
+      <li>Implementé soluciones de tracking y trazabilidad de última milla integrando TMS, WMS, DMS y ERP.</li>
+      <li>Coordiné pruebas funcionales y UAT, y presenté avances, riesgos y próximos pasos a la Gerencia y la Dirección.</li>
+      <li>Diseñé dashboards e indicadores de gestión en Power BI y Excel para compras, proveedores y riesgo de abastecimiento.</li>
+      <li>Impulsé la mejora continua de los procesos con la implementación del Sistema de Gestión de la Calidad (ISO 9001).</li>
+    </ul>
+  </div>
+</section>
+
+<section id="proyectos">
+  <div class="wrap">
+    <h2>Proyectos destacados</h2>
+    <div class="proy">
+      <article><h3>TMS y WMS corporativos</h3><p>Implementación desde el relevamiento hasta la puesta en producción.</p></article>
+      <article><h3>Sistema de facturación ERP</h3><p>Implementación integral, con interacción permanente con los usuarios y presentación de avances a la Dirección.</p></article>
+      <article><h3>Tracking de última milla</h3><p>Integración de plataformas para dar trazabilidad a las entregas, de la etapa inicial a producción.</p></article>
+      <article><h3>Integración de plataformas</h3><p>Conexión de sistemas logísticos y comerciales con clientes y proveedores mediante Web Services, APIs y EDI.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="formacion">
+  <div class="wrap dos">
+    <div>
+      <h2>Formación</h2>
+      <ul class="lista">
+        <li>Licenciatura en Logística, UTN Villa María (2023–2025)</li>
+        <li>Tecnicatura Universitaria en Logística, UTN CABA (2020–2023)</li>
+        <li>Analista de Sistemas Contable, I.S.F.T. N.º 182 (1994–1999)</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Cursos y certificaciones</h3>
+      <ul class="lista">
+        <li>Power BI Data Analyst, Educación IT (finalizado, 2026)</li>
+        <li>Certificación de Analista Funcional, UTN (en curso)</li>
+        <li>Gestión Efectiva de Proyectos y Equipos, Educación IT y Santander Open Academy (en curso)</li>
+        <li>Diplomatura en Inteligencia Artificial, UTN-FRBA (en curso)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="intereses">
+  <div class="wrap">
+    <h2>Intereses</h2>
+    <p>En lo profesional me interesan la logística y el Supply Chain, la integración de sistemas, el análisis de datos, la inteligencia artificial y la mejora continua de procesos.</p>
+    <p class="pendiente">Intereses personales: pendiente de completar. Contale a la IA qué querés incluir.</p>
+  </div>
+</section>
+
+<section id="contacto" class="contacto">
+  <div class="wrap">
+    <h2>Contacto</h2>
+    <p>Si querés conversar sobre logística, sistemas o una oportunidad de trabajo, escribime.</p>
+    <ul class="lista-c">
+      <li><span>Email</span><a href="mailto:cchiappep09@gmail.com">cchiappep09@gmail.com</a></li>
+      <li><span>Teléfono</span><a href="tel:1161210990">11 6121-0990</a></li>
+      <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/carlos-alejandro-chiappe-19b8082b6" target="_blank" rel="noopener">linkedin.com/in/carlos-alejandro-chiappe-19b8082b6</a></li>
+      <li><span>Ubicación</span>CABA, Argentina</li>
+    </ul>
+    <a class="btn main" href="mailto:cchiappep09@gmail.com">Enviar un email</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© Carlos Alejandro Chiappe. Primera versión de mi identidad digital.</div></footer>
+</body>
+</html>
